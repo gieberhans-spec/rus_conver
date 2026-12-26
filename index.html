@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>러시아어 회화</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="회화">
+<meta name="theme-color" content="#2e7d4f">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{
+  --bg:#f3f7f2; --card:#ffffff; --ink:#1d221e; --sub:#66706a; --line:#dde6de;
+  --green:#2e7d4f; --green2:#e3f1e7; --other:#ffffff;
+  --g1:#2e7d4f; --g2:#5b8c3a; --g3:#c98a1b; --g4:#b23a2e; --fs:1;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#151a17; --card:#202622; --ink:#eef2ee; --sub:#9aa59d; --line:#313a34; --green2:#1f3a29; --other:#262d28; }
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif;font-size:calc(16px * var(--fs))}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);min-height:100vh}
+button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:.65em .7em;cursor:pointer}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.45}
+.hide{display:none!important}
+.wrap{max-width:640px;margin:0 auto;padding:12px 14px 120px}
+.top{display:flex;align-items:center;gap:8px;margin:4px 0 12px}
+.top h1{font-size:1.12em;margin:0;flex:1;line-height:1.3}
+.top .sm{padding:.45em .8em}
+.muted{color:var(--sub);font-size:.88em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 12px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.3em}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chip{padding:.4em .85em;border-radius:99px;font-size:.9em}
+.chip.on{background:var(--green);color:#fff;border-color:var(--green)}
+.lvl{font-weight:700;color:#fff;border:none}
+.l1{background:var(--g1)}.l2{background:var(--g2)}.l3{background:var(--g3)}.l4{background:var(--g4)}
+.lvl small{display:block;font-weight:500;font-size:.72em;opacity:.9}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.badge{font-size:.78em;padding:.2em .6em;border-radius:99px;background:var(--line);white-space:nowrap}
+.b1{background:var(--g1);color:#fff}.b2{background:var(--g2);color:#fff}.b3{background:var(--g3);color:#fff}.b4{background:var(--g4);color:#fff}
+.scene{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;width:100%;text-align:left}
+.scene .t{flex:1;min-width:0}
+.scene .t b{display:block;font-size:1.02em}
+.scene .t span{font-size:.82em;color:var(--sub)}
+.big{display:block;width:100%;font-size:1.04em;font-weight:600;padding:.95em;margin:8px 0;border-radius:14px}
+.big.primary{background:var(--green);color:#fff;border-color:var(--green)}
+.section h2{font-size:.95em;color:var(--sub);margin:18px 0 6px;font-weight:600}
+/* 대화 */
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;border-radius:16px;padding:10px 12px;border:1px solid var(--line);background:var(--other)}
+.msg.me{align-self:flex-end;background:var(--green2);border-color:transparent}
+.msg.now{box-shadow:0 0 0 2px var(--green)}
+.who{font-size:.75em;color:var(--sub);margin-bottom:3px}
+.ru{font-size:1.28em;font-weight:600;line-height:1.4}
+.ko{color:var(--sub);margin-top:4px;line-height:1.45}
+.line1{display:flex;gap:8px;align-items:flex-start}
+.line1 .ru{flex:1}
+.say{border-radius:50%;width:2.3em;height:2.3em;padding:0;flex:none;font-size:.95em}
+.tapme{color:var(--green);font-weight:600;padding:6px 0}
+.note{font-size:.85em;color:var(--sub);margin-top:6px}
+.words{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.w{padding:.25em .55em;border-radius:8px;font-size:.92em;background:var(--card)}
+.w.on{background:var(--green);color:#fff;border-color:var(--green)}
+.gloss{margin-top:6px;font-size:.9em;background:var(--card);border:1px dashed var(--line);border-radius:10px;padding:8px;display:flex;gap:8px;align-items:center}
+.gloss b{font-size:1.05em}
+.small{font-size:.82em;padding:.4em .7em}
+.tools{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
+.bar .in{max-width:640px;margin:0 auto;display:flex;gap:8px}
+.bar button{flex:1;font-weight:600}
+.bar .go{background:var(--green);color:#fff;border-color:var(--green)}
+.sr{margin-top:8px;font-size:.9em;border-radius:10px;padding:8px;background:var(--card);border:1px solid var(--line)}
+.sr .ok{color:var(--g1);font-weight:600}.sr .ng{color:var(--g4);text-decoration:underline}
+.toggle button{white-space:nowrap;flex:none}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);gap:10px}
+.seg button{padding:.45em .75em}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.diag{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:.85em;line-height:1.6;white-space:pre-wrap}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{background:var(--bg);width:100%;max-width:640px;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:#222;color:#fff;padding:.7em 1em;border-radius:12px;z-index:30;max-width:92vw;font-size:.92em}
+input{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.6em;width:100%}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><p class="muted">불러오는 중…</p></div>
+<div class="bar hide" id="bar"><div class="in" id="barin"></div></div>
+<div id="modal" class="modal hide"><div class="sheet" id="sheet"></div></div>
+<div id="toast" class="toast hide"></div>
+<script>
+'use strict';
+/* ========== 저장 ========== */
+const KEY = 'rconv.v1';
+function blank(){ return {grades:{}, log:{}, settings:{auto:true, rate:0.85, font:1, sr:false}}; }
+function load(){ try{ const o = JSON.parse(localStorage.getItem(KEY) || '{}'); const b = blank();
+  for (const k in b) if (o[k] !== undefined) b[k] = (k === 'settings') ? Object.assign(b.settings, o.settings) : o[k]; return b; }catch(e){ return blank(); } }
+let S = load();
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('저장 실패: ' + e.message); } }
+function today(){ const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+/* ========== 공통 ========== */
+let SCENES = [];
+const CATS = ['전체','여행','생활','친구','연인'];
+const $ = s => document.querySelector(s);
+const app = () => document.getElementById('app');
+function esc(s){ return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+let tt = null;
+function toast(m){ const t = $('#toast'); t.textContent = m; t.classList.remove('hide'); clearTimeout(tt); tt = setTimeout(() => t.classList.add('hide'), 2600); }
+function bar(html){ const b = $('#bar'); if (!html){ b.classList.add('hide'); $('#barin').innerHTML = ''; return; } $('#barin').innerHTML = html; b.classList.remove('hide'); }
+function openSheet(h){ $('#sheet').innerHTML = h; $('#modal').classList.remove('hide'); }
+function closeSheet(){ $('#modal').classList.add('hide'); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') closeSheet(); });
+function applyFont(){ document.documentElement.style.setProperty('--fs', S.settings.font || 1); }
+function sceneById(id){ return SCENES.find(s => s.id === id); }
+
+/* ========== 발음 ========== */
+const TTS = { ok:'speechSynthesis' in window, voices:[], ru:null, unlocked:false, seq:0 };
+function loadVoices(){ if (!TTS.ok) return; TTS.voices = speechSynthesis.getVoices() || []; TTS.ru = TTS.voices.find(v => /^ru([-_]|$)/i.test(v.lang)) || null; }
+if (TTS.ok){ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices;
+  let n = 0; const iv = setInterval(() => { loadVoices(); if (TTS.ru || ++n > 40) clearInterval(iv); }, 250); }
+function clean(s){ return s.normalize('NFD').replace(/\u0301/g,'').normalize('NFC').replace(/[—–]/g, ',').trim(); }
+// onDone: 다 읽은 뒤 호출(전체 듣기용)
+function speak(text, onDone){
+  if (!TTS.ok){ toast('이 브라우저는 음성 기능을 지원하지 않아요'); return; }
+  loadVoices();
+  const my = ++TTS.seq;
+  const u = new SpeechSynthesisUtterance(clean(text));
+  u.lang = 'ru-RU'; if (TTS.ru) u.voice = TTS.ru; u.rate = S.settings.rate || 0.85;
+  u.onend = () => { if (onDone && my === TTS.seq) onDone(); };
+  u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') toast('발음 오류: ' + e.error); };
+  if (speechSynthesis.speaking || speechSynthesis.pending){ speechSynthesis.cancel(); setTimeout(() => speechSynthesis.speak(u), 80); }
+  else speechSynthesis.speak(u);
+  TTS.unlocked = true;
+  if (!TTS.ru) toast('러시아어 음성이 없어요. 설정 → 발음 점검을 확인하세요');
+}
+function stopSpeak(){ TTS.seq++; if (TTS.ok) speechSynthesis.cancel(); }
+function unlockOnce(){ if (!TTS.ok || TTS.unlocked) return; const u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'ru-RU'; try{ speechSynthesis.speak(u); TTS.unlocked = true; }catch(e){} }
+document.addEventListener('touchend', unlockOnce, {passive:true});
+document.addEventListener('click', unlockOnce);
+
+/* ========== 말하기 확인(시험 기능) ========== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+function normWords(s){ return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').toLowerCase().replace(/ё/g,'е')
+  .replace(/[^а-яa-z0-9\s-]/g,' ').split(/\s+/).filter(Boolean); }
+function listen(target, box){
+  if (!SR){ box.innerHTML = '이 기기의 브라우저는 음성 인식을 지원하지 않아요.'; return; }
+  stopSpeak();
+  const r = new SR(); r.lang = 'ru-RU'; r.interimResults = false; r.maxAlternatives = 3;
+  box.classList.remove('hide'); box.innerHTML = '🎙️ 듣고 있어요… 문장을 말해 보세요';
+  r.onresult = e => {
+    const alts = Array.from(e.results[0]).map(a => a.transcript);
+    const want = normWords(target);
+    let best = null;
+    alts.forEach(t => { const got = normWords(t); const hit = want.filter(w => got.includes(w)).length;
+      if (!best || hit > best.hit) best = {t, got, hit}; });
+    const pct = want.length ? Math.round(best.hit / want.length * 100) : 0;
+    const marked = target.split(/\s+/).map(tok => { const n = normWords(tok)[0];
+      return n && !best.got.includes(n) ? '<span class="ng">' + esc(tok) + '</span>' : '<span class="ok">' + esc(tok) + '</span>'; }).join(' ');
+    box.innerHTML = '들린 문장: <b>' + esc(best.t) + '</b><br>일치: ' + pct + '%' + (pct === 100 ? ' 🎉' : '') + '<br>' + marked +
+      '<br><span class="muted">밑줄 친 단어가 인식되지 않았어요.</span>';
+  };
+  r.onerror = e => { box.innerHTML = '인식 실패: ' + esc(e.error) + (e.error === 'not-allowed' ? ' (마이크 권한을 허용해 주세요)' : ''); };
+  r.onnomatch = () => { box.innerHTML = '알아듣지 못했어요. 다시 해 보세요.'; };
+  try{ r.start(); }catch(err){ box.innerHTML = '시작 실패: ' + esc(err.message); }
+}
+
+/* ========== 홈 ========== */
+let homeCat = '전체', homeGrade = 0;
+function renderHome(){
+  stopSpeak(); bar(null);
+  const done = SCENES.filter(s => S.grades[s.id]).length;
+  let h = '<div class="top"><h1>러시아어 회화</h1><button class="sm" id="set">⚙️ 설정</button></div>';
+  h += '<div class="stats"><div class="stat"><b>' + SCENES.length + '</b><span class="muted">장면</span></div>' +
+       '<div class="stat"><b>' + done + '</b><span class="muted">연습 완료</span></div>' +
+       '<div class="stat"><b>' + (S.log[today()] || 0) + '</b><span class="muted">오늘</span></div></div>';
+  h += '<div class="chips">' + CATS.map(c => '<button class="chip' + (c === homeCat ? ' on' : '') + '" data-cat="' + c + '">' + c + '</button>').join('') + '</div>';
+  h += '<div class="grid4" style="margin:6px 0 4px">';
+  for (let g = 1; g <= 4; g++){ const n = SCENES.filter(s => S.grades[s.id] === g).length;
+    h += '<button class="lvl l' + g + '" data-gr="' + g + '" style="' + (homeGrade && homeGrade !== g ? 'opacity:.45' : '') + '">' + g + '급<small>' + n + '개</small></button>'; }
+  h += '</div><p class="muted">' + (homeGrade ? homeGrade + '급 장면만 보는 중 (같은 버튼을 다시 누르면 해제)' : '급수 버튼을 누르면 그 급수의 장면만 모아 복습할 수 있어요. 1급이 가장 쉬움.') + '</p>';
+  const list = SCENES.filter(s => (homeCat === '전체' || s.cat === homeCat) && (!homeGrade || S.grades[s.id] === homeGrade));
+  list.forEach(s => { const g = S.grades[s.id] || 0;
+    h += '<button class="scene" data-id="' + esc(s.id) + '"><div class="t"><b>' + esc(s.title) + '</b><span>' + esc(s.cat) + ' · ' + esc(s.roles.A) + ' ↔ ' + esc(s.roles.B) + ' · ' + s.lines.length + '문장</span></div>' +
+         '<span class="badge ' + (g ? 'b' + g : '') + '">' + (g ? g + '급' : '새 장면') + '</span></button>'; });
+  if (!list.length) h += '<p class="muted">해당하는 장면이 없어요.</p>';
+  app().innerHTML = h; window.scrollTo(0, 0);
+  $('#set').onclick = renderSettings;
+  document.querySelectorAll('[data-cat]').forEach(b => b.onclick = () => { homeCat = b.dataset.cat; renderHome(); });
+  document.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { const g = +b.dataset.gr; homeGrade = homeGrade === g ? 0 : g; renderHome(); });
+  document.querySelectorAll('.scene').forEach(b => b.onclick = () => renderScene(b.dataset.id));
+}
+
+/* ========== 장면 첫 화면 ========== */
+function renderScene(id){
+  stopSpeak(); bar(null);
+  const s = sceneById(id); const g = S.grades[id] || 0;
+  let h = '<div class="top"><button class="sm" id="home">← 목록</button><h1>' + esc(s.title) + '</h1></div>';
+  h += '<p class="muted">' + esc(s.cat) + ' · ' + s.lines.length + '문장 · ' + (g ? '현재 ' + g + '급' : '아직 연습 안 함') + '</p>';
+  h += '<button class="big primary" data-role="A">🙋 ' + esc(s.roles.A) + ' 역할로 연습</button>';
+  h += '<button class="big primary" data-role="B">🙋 ' + esc(s.roles.B) + ' 역할로 연습</button>';
+  h += '<button class="big" id="listen">🎧 대화 전체 듣기</button>';
+  h += '<p class="muted">연습할 때는 상대 대사를 듣고, 내 차례에 한국어 뜻을 보고 러시아어로 말해 본 뒤 화면을 눌러 정답을 확인하세요.</p>';
+  app().innerHTML = h; window.scrollTo(0, 0);
+  $('#home').onclick = renderHome;
+  document.querySelectorAll('[data-role]').forEach(b => b.onclick = () => startPractice(id, b.dataset.role));
+  $('#listen').onclick = () => renderListen(id);
+}
+
+/* ========== 연습 ========== */
+let P = null; // {id, role, i, shown:[...], open:{}}
+function startPractice(id, role){ P = {id, role, i:0, open:{}, word:{}}; drawPractice(true); }
+function lineHTML(s, L, idx, mine, isNow){
+  const who = mine ? (s.roles[L.s] === '나' ? '나' : '나 · ' + s.roles[L.s]) : s.roles[L.s];
+  const opened = P.open[idx];
+  let h = '<div class="msg' + (mine ? ' me' : '') + (isNow ? ' now' : '') + '" data-i="' + idx + '"><div class="who">' + esc(who) + '</div>';
+  if (mine && !opened){
+    h += '<div class="ko" style="color:var(--ink);font-size:1.05em">' + esc(L.ko) + '</div><div class="tapme" data-open="' + idx + '">러시아어로 말해 본 뒤 눌러서 확인 ▸</div>';
+  } else {
+    h += '<div class="line1"><div class="ru">' + esc(L.ru) + '</div><button class="say" data-say="' + idx + '">🔊</button></div>';
+    if (mine || opened) h += '<div class="ko">' + esc(L.ko) + '</div>';
+    if (opened){
+      if (L.note) h += '<div class="note">💡 ' + esc(L.note) + '</div>';
+      h += '<div class="words">' + L.w.map((w, k) => '<button class="w' + (P.word[idx] === k ? ' on' : '') + '" data-w="' + idx + ':' + k + '">' + esc(w[0]) + '</button>').join('') + '</div>';
+      if (P.word[idx] !== undefined){ const w = L.w[P.word[idx]];
+        h += '<div class="gloss"><div style="flex:1"><b>' + esc(w[0]) + '</b> — ' + esc(w[1]) + '</div><button class="say" data-sayw="' + idx + ':' + P.word[idx] + '">🔊</button></div>'; }
+      h += '<div class="tools">' + (mine && S.settings.sr ? '<button class="small" data-mic="' + idx + '">🎙️ 말하기 확인</button>' : '') +
+           '<button class="small" data-close="' + idx + '">접기</button></div><div class="sr hide" id="sr' + idx + '"></div>';
+    } else {
+      h += '<div class="tapme" data-open="' + idx + '" style="font-weight:500;font-size:.9em">뜻·단어 보기 ▸</div>';
+    }
+  }
+  return h + '</div>';
+}
+function drawPractice(say){
+  const s = sceneById(P.id);
+  const total = s.lines.length;
+  let h = '<div class="top"><button class="sm" id="back">← 장면</button><h1>' + esc(s.title) + '<br><span class="muted">나: ' + esc(s.roles[P.role]) + ' · ' + Math.min(P.i + 1, total) + '/' + total + '</span></h1></div><div class="chat">';
+  for (let k = 0; k <= Math.min(P.i, total - 1); k++){ const L = s.lines[k]; h += lineHTML(s, L, k, L.s === P.role, k === P.i); }
+  h += '</div>';
+  if (P.i >= total){
+    h += '<div class="section"><h2>이 장면은 얼마나 쉬웠나요? (1급이 가장 쉬움)</h2><div class="grid4">' +
+      '<button class="lvl l1" data-g="1">1급<small>쉬움</small></button><button class="lvl l2" data-g="2">2급<small>&nbsp;</small></button>' +
+      '<button class="lvl l3" data-g="3">3급<small>&nbsp;</small></button><button class="lvl l4" data-g="4">4급<small>어려움</small></button></div>' +
+      '<div class="grid2" style="margin-top:10px"><button id="again">처음부터 다시</button><button id="swap">역할 바꿔서 연습</button></div></div>';
+  }
+  app().innerHTML = h;
+  // 하단 버튼
+  if (P.i < total){
+    const cur = s.lines[P.i]; const mine = cur.s === P.role;
+    bar('<button id="prev"' + (P.i === 0 ? ' disabled' : '') + '>◀ 이전</button>' +
+        (mine && !P.open[P.i] ? '<button class="go" id="reveal">정답 보기</button>' : '<button class="go" id="next">' + (P.i === total - 1 ? '끝내기 ✓' : '다음 ▶') + '</button>'));
+    const pv = $('#prev'); if (pv) pv.onclick = () => { if (P.i > 0){ P.i--; drawPractice(); } };
+    const rv = $('#reveal'); if (rv) rv.onclick = () => { P.open[P.i] = true; drawPractice(); speak(cur.ru); };
+    const nx = $('#next'); if (nx) nx.onclick = () => { P.i++; drawPractice(true); };
+  } else bar(null);
+  bindChat(s);
+  $('#back').onclick = () => renderScene(P.id);
+  document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => {
+    const before = S.grades[P.id]; S.grades[P.id] = +b.dataset.g;
+    if (!before){ const d = today(); S.log[d] = (S.log[d] || 0) + 1; }
+    save(); toast(b.dataset.g + '급으로 정했어요'); renderHome(); });
+  const ag = $('#again'); if (ag) ag.onclick = () => startPractice(P.id, P.role);
+  const sw = $('#swap'); if (sw) sw.onclick = () => startPractice(P.id, P.role === 'A' ? 'B' : 'A');
+  // 스크롤·자동 발음
+  const now = document.querySelector('.msg.now');
+  if (now) now.scrollIntoView({behavior: say ? 'smooth' : 'auto', block:'center'});
+  else window.scrollTo(0, document.body.scrollHeight);
+  if (say && P.i < total){ const cur = s.lines[P.i]; if (cur.s !== P.role && S.settings.auto && TTS.unlocked) speak(cur.ru); }
+}
+function bindChat(s){
+  const box = document.querySelector('.chat');
+  box.onclick = e => {
+    const t = e.target;
+    const sy = t.closest('[data-say]'); if (sy){ speak(s.lines[+sy.dataset.say].ru); return; }
+    const sw = t.closest('[data-sayw]'); if (sw){ const [i, k] = sw.dataset.sayw.split(':').map(Number); speak(s.lines[i].w[k][0]); return; }
+    const op = t.closest('[data-open]'); if (op){ const i = +op.dataset.open; P.open[i] = true; drawPractice();
+      if (s.lines[i].s === P.role) speak(s.lines[i].ru); return; }
+    const cl = t.closest('[data-close]'); if (cl){ const i = +cl.dataset.close; delete P.open[i]; delete P.word[i]; drawPractice(); return; }
+    const w = t.closest('[data-w]'); if (w){ const [i, k] = w.dataset.w.split(':').map(Number); P.word[i] = P.word[i] === k ? undefined : k; if (P.word[i] === undefined) delete P.word[i]; drawPractice(); return; }
+    const mc = t.closest('[data-mic]'); if (mc){ const i = +mc.dataset.mic; listen(s.lines[i].ru, document.getElementById('sr' + i)); return; }
+  };
+}
+
+/* ========== 전체 듣기 ========== */
+let LS = null;
+function renderListen(id){
+  stopSpeak();
+  const s = sceneById(id); LS = {id, i:-1, playing:false, ko:true};
+  let h = '<div class="top"><button class="sm" id="back">← 장면</button><h1>🎧 ' + esc(s.title) + '</h1></div><div class="chat" id="lchat">';
+  s.lines.forEach((L, k) => {
+    h += '<div class="msg' + (L.s === 'B' ? ' me' : '') + '" id="l' + k + '"><div class="who">' + esc(s.roles[L.s]) + '</div>' +
+         '<div class="line1"><div class="ru">' + esc(L.ru) + '</div><button class="say" data-say="' + k + '">🔊</button></div>' +
+         '<div class="ko lko">' + esc(L.ko) + '</div></div>';
+  });
+  h += '</div>';
+  app().innerHTML = h; window.scrollTo(0, 0);
+  bar('<button id="kot">뜻 숨기기</button><button class="go" id="play">▶ 처음부터 재생</button>');
+  $('#back').onclick = () => { stopSpeak(); renderScene(id); };
+  $('#lchat').onclick = e => { const sy = e.target.closest('[data-say]'); if (sy){ LS.playing = false; updPlay(); speak(s.lines[+sy.dataset.say].ru); } };
+  $('#kot').onclick = () => { LS.ko = !LS.ko; document.querySelectorAll('.lko').forEach(x => x.classList.toggle('hide', !LS.ko)); $('#kot').textContent = LS.ko ? '뜻 숨기기' : '뜻 보이기'; };
+  $('#play').onclick = () => { if (LS.playing){ LS.playing = false; stopSpeak(); updPlay(); return; } LS.playing = true; LS.i = -1; updPlay(); playNext(s); };
+}
+function updPlay(){ const b = $('#play'); if (b) b.textContent = LS.playing ? '■ 멈춤' : '▶ 처음부터 재생'; }
+function playNext(s){
+  if (!LS || !LS.playing) return;
+  document.querySelectorAll('#lchat .msg').forEach(m => m.classList.remove('now'));
+  LS.i++;
+  if (LS.i >= s.lines.length){ LS.playing = false; updPlay(); return; }
+  const el = document.getElementById('l' + LS.i); if (!el){ LS.playing = false; return; }
+  el.classList.add('now'); el.scrollIntoView({behavior:'smooth', block:'center'});
+  speak(s.lines[LS.i].ru, () => setTimeout(() => playNext(s), 600));
+}
+
+/* ========== 설정 ========== */
+function renderSettings(){
+  stopSpeak(); bar(null);
+  const st = S.settings;
+  let h = '<div class="top"><button class="sm" id="home">← 목록</button><h1>설정</h1></div>';
+  h += '<div class="toggle"><span>상대 대사 자동 발음<br><span class="muted">상대 차례가 오면 자동으로 읽기</span></span><button id="auto">' + (st.auto ? '켜짐' : '꺼짐') + '</button></div>';
+  h += '<div class="toggle"><span>말하기 속도</span><span class="seg">' + [[0.65,'느리게'],[0.85,'보통'],[1,'빠르게']].map(([v,t]) => '<button data-rate="' + v + '" class="' + (st.rate == v ? 'on' : '') + '">' + t + '</button>').join(' ') + '</span></div>';
+  h += '<div class="toggle"><span>글자 크기</span><span class="seg">' + [[0.9,'작게'],[1,'보통'],[1.15,'크게']].map(([v,t]) => '<button data-fs="' + v + '" class="' + (st.font == v ? 'on' : '') + '">' + t + '</button>').join(' ') + '</span></div>';
+  h += '<div class="toggle"><span>🎙️ 말하기 확인 (시험 기능)<br><span class="muted">내 대사를 말하면 인식해서 정답과 비교해요. ' + (SR ? '이 기기에서 사용할 수 있어요.' : '이 기기의 브라우저는 지원하지 않아요.') + '</span></span><button id="sr"' + (SR ? '' : ' disabled') + '>' + (st.sr ? '켜짐' : '꺼짐') + '</button></div>';
+  h += '<div class="section"><h2>발음 점검</h2><button class="big" id="tts">🔊 "Здра́вствуйте! Как дела́?" 들어 보기</button><div class="diag" id="diag"></div></div>';
+  h += '<div class="section"><h2>연습 기록 백업</h2><div class="grid2"><button id="exp">⬆️ 백업 내보내기</button><button id="imp">⬇️ 백업 불러오기</button></div></div>';
+  h += '<div class="section"><h2>초기화</h2><button class="big" id="reset">모든 연습 기록 지우기</button></div>';
+  app().innerHTML = h;
+  $('#home').onclick = renderHome;
+  $('#auto').onclick = () => { st.auto = !st.auto; save(); renderSettings(); };
+  $('#sr').onclick = () => { st.sr = !st.sr; save(); renderSettings(); };
+  document.querySelectorAll('[data-rate]').forEach(b => b.onclick = () => { st.rate = +b.dataset.rate; save(); renderSettings(); speak('Ско́лько э́то сто́ит?'); });
+  document.querySelectorAll('[data-fs]').forEach(b => b.onclick = () => { st.font = +b.dataset.fs; save(); applyFont(); renderSettings(); });
+  $('#tts').onclick = () => { speak('Здра́вствуйте! Как дела́?'); setTimeout(drawDiag, 400); };
+  $('#exp').onclick = exportBackup; $('#imp').onclick = importBackup;
+  $('#reset').onclick = () => {
+    openSheet('<h3>모든 연습 기록 지우기</h3><p>장면별 급수와 설정이 모두 사라져요.</p><label class="muted">확인을 위해 <b>지우기</b>라고 입력하세요</label><input id="rc">' +
+      '<div class="grid2" style="margin-top:10px"><button id="cx">취소</button><button id="ok" class="lvl l4">모두 지우기</button></div>');
+    $('#cx').onclick = closeSheet;
+    $('#ok').onclick = () => { if ($('#rc').value.trim() !== '지우기'){ toast('지우기라고 입력해야 해요'); return; }
+      S = blank(); save(); applyFont(); closeSheet(); toast('초기화했어요'); renderHome(); };
+  };
+  drawDiag(); setTimeout(drawDiag, 1200);
+}
+function drawDiag(){
+  const d = $('#diag'); if (!d) return; loadVoices(); let t;
+  if (!TTS.ok) t = '❌ 이 브라우저는 음성 기능이 없어요.';
+  else { const ru = TTS.voices.filter(v => /^ru/i.test(v.lang));
+    t = '음성 기능: 있음\n전체 음성: ' + TTS.voices.length + '개\n러시아어 음성: ' + (ru.length ? ru.map(v => v.name + ' (' + v.lang + ')').join(', ') : '없음');
+    t += ru.length ? '\n\n✅ 위 버튼을 눌러 소리가 나면 정상이에요. 소리가 안 나면 무음 스위치와 볼륨을 확인하세요.'
+                   : '\n\n👉 아이폰 설정 → 손쉬운 사용 → 읽기 및 말하기 → 음성 → 러시아어에서 음성(예: Milena)을 내려받은 뒤 앱을 완전히 닫고 다시 여세요.'; }
+  d.textContent = t;
+}
+function exportBackup(){
+  const data = JSON.stringify({app:'rconv', ver:1, at:new Date().toISOString(), state:S});
+  const name = '회화백업-' + today() + '.json';
+  const file = new File([data], name, {type:'application/json'});
+  if (navigator.canShare && navigator.canShare({files:[file]})){ navigator.share({files:[file], title:name}).catch(() => {}); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  toast('백업 파일을 저장했어요');
+}
+function importBackup(){
+  openSheet('<h3>백업 불러오기</h3><p class="muted">지금 기록이 백업 파일 내용으로 바뀌어요.</p><input type="file" id="ff" accept=".json,application/json,text/plain">' +
+    '<div class="grid2" style="margin-top:10px"><button id="cx">취소</button></div>');
+  $('#cx').onclick = closeSheet;
+  $('#ff').onchange = e => { const f = e.target.files[0]; if (!f) return;
+    f.text().then(txt => { const o = JSON.parse(txt); if (!o || o.app !== 'rconv' || !o.state) throw new Error('회화 앱 백업 파일이 아니에요');
+      const b = blank(); for (const k in b) if (o.state[k] !== undefined) b[k] = o.state[k]; S = b; save(); applyFont(); closeSheet(); toast('백업을 불러왔어요'); renderHome();
+    }).catch(err => toast('불러오기 실패: ' + err.message)); };
+}
+
+/* ========== 시작 ========== */
+applyFont();
+fetch('scenes.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(d => { SCENES = d; renderHome(); })
+  .catch(err => { app().innerHTML = '<p>대화 파일(scenes.json)을 불러오지 못했어요: ' + esc(err.message) + '</p>'; });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
